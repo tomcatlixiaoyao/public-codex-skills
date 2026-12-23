@@ -7,17 +7,37 @@
 
 ## Project install · 仅在当前项目安装
 
-Review the skill above first. In a fresh project with Node.js, Git and Python 3.10+, run the first command to list both skills. The second copies only the report skill to `.agents/skills/` and writes `skills-lock.json`. The third runs the bundled example.
+Read the skill first. With Node.js and Git, run the command for **one** skill in a fresh project. The [Skills CLI](https://github.com/vercel-labs/skills) fetches the default branch directly from GitHub, copies the skill under `.agents/skills/` and writes `skills-lock.json`. Only the CLI version is pinned.
 
-先阅读技能内容，在空项目里按需执行。第一行只列出技能，第二行安装周报技能并写入锁文件，第三行运行模拟数据。已有同名技能时先备份。只想试跑可直接看下一节。
+先阅读技能内容，在新项目中任选一条安装命令。直接指定 GitHub 仓库即可，无需搜索目录。已有同名技能时先备份。可以先用以下命令查看列表。
 
 ```sh
 npx skills@1.12.2 add tomcatlixiaoyao/public-codex-skills --list
-npx skills@1.12.2 add tomcatlixiaoyao/public-codex-skills --skill weekly-metrics-report --agent codex --copy
-python .agents/skills/weekly-metrics-report/scripts/generate_report.py .agents/skills/weekly-metrics-report/tests/fixtures/sample.json
 ```
 
-For the research skill, replace `weekly-metrics-report` in the second command with `open-source-solution-research`. The [Skills CLI](https://github.com/vercel-labs/skills) version is pinned. Skill content comes from the repository's default branch.
+### Compare open-source projects · 开源选型
+
+```sh
+npx skills@1.12.2 add tomcatlixiaoyao/public-codex-skills --skill open-source-solution-research --agent codex --copy
+```
+
+Open a new Codex session in this project and try this read-only request. 在项目里新开 Codex 会话，试试这个只读选型任务。
+
+```text
+Use $open-source-solution-research to compare two self-hosted status pages for a small team. Check license, recent maintenance and Docker support. Cite primary sources. Do not install or run either project.
+```
+
+### Generate a weekly report · 指标周报
+
+```sh
+npx skills@1.12.2 add tomcatlixiaoyao/public-codex-skills --skill weekly-metrics-report --agent codex --copy
+```
+
+Check the installed copy with Python 3.10+. 用以下命令验证安装，预期结果见下方表格。
+
+```sh
+python .agents/skills/weekly-metrics-report/scripts/generate_report.py .agents/skills/weekly-metrics-report/tests/fixtures/sample.json
+```
 
 ## Try the report offline · 先用样例试跑
 
