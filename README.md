@@ -1,8 +1,28 @@
 # Public Codex Skills
 
-可复用、可验证、具有明确安全边界的 Codex Skills。这个仓库聚焦 AI 工程、架构决策、成本治理和软件交付。
+| Task · 任务 | Skill | What you get · 输出 |
+| --- | --- | --- |
+| Compare open-source options · 开源选型 | [open-source-solution-research](skills/open-source-solution-research/SKILL.md) | Evidence, license checks and a recommendation · 证据、许可与选型建议 |
+| Turn JSON or CSV into a weekly report · 指标周报 | [weekly-metrics-report](skills/weekly-metrics-report/SKILL.md) | Markdown with changes and missing data flagged · 标明增减及缺失数据的周报 |
 
-Reusable Codex skills with evidence-driven workflows and explicit safety boundaries. The repository focuses on AI engineering, architecture decisions, cost governance, and software delivery.
+## Try the report offline · 先用样例试跑
+
+Use Git and Python 3.10+. After cloning, the example runs locally without Codex, an API key or extra packages. It prints a report and sends no email.
+
+准备 Git 和 Python 3.10+。克隆后可离线运行，使用仓库内的模拟数据，只打印结果。末尾加 `--language zh` 可切换中文。
+
+```sh
+git clone https://github.com/tomcatlixiaoyao/public-codex-skills.git
+cd public-codex-skills
+python skills/weekly-metrics-report/scripts/generate_report.py skills/weekly-metrics-report/tests/fixtures/sample.json
+```
+
+| Sample metric · 示例指标 | Requests · 请求量 | Change · 变化 | Success · 成功率 |
+| --- | ---: | ---: | ---: |
+| Image processing | 1,512,200 | +10,600 | 99.9% |
+| Documents | 1,500 | unavailable · 缺少上期值 | 98.47% |
+
+Look for `Documents: comparison unavailable`. A missing baseline stays unknown. [Input schema and CSV example](skills/weekly-metrics-report/references/input-schema.md) · [Install one skill](#install)
 
 ## Skills
 
@@ -39,18 +59,25 @@ skills/
     tests/
 ```
 
-## Local use
+<a id="install"></a>
+## Install one skill · 安装单个技能
 
-将所需 Skill 目录复制到个人 Codex Skills 目录，然后在新任务中显式调用，或让 Codex 根据描述自动选择。
+Review the linked skill first. From the repository root, copy one folder to the [personal Codex skills directory](https://developers.openai.com/codex/skills/) at `$HOME/.agents/skills`. The command stops if the destination already exists.
 
-Copy the selected skill directory into your personal Codex skills directory, then invoke `$open-source-solution-research` in a new task or allow automatic discovery.
+请先查看技能内容。在仓库根目录执行下面的命令，只安装周报技能。若目标已存在，命令会停止。安装选型技能时，把命令中的技能名换成 `open-source-solution-research`。
 
-Example:
+```sh
+python -c "from pathlib import Path; import shutil; src=Path('skills/weekly-metrics-report'); print(shutil.copytree(src, Path.home()/'.agents'/'skills'/src.name, ignore=shutil.ignore_patterns('__pycache__','*.pyc')))"
+```
+
+Open a new Codex session in this checkout and try the matching prompt. If the skill is missing, restart Codex and check the printed directory for `SKILL.md`.
+
+在仓库内启动新会话，按安装的技能选择提示词。找不到技能时，重启 Codex 并检查输出目录下是否有 `SKILL.md`。
 
 ```text
 Use $open-source-solution-research to find open-source options for an AI model cost dashboard. Compare licenses, maintenance, deployment complexity, and integration cost, then recommend adopt, adapt, reference, or build.
 
-Use $weekly-metrics-report to compare the last two complete seven-day periods from this CSV and draft a concise weekly email without inventing missing values.
+Use $weekly-metrics-report to summarize skills/weekly-metrics-report/tests/fixtures/sample.json in English. Flag missing comparisons and do not send email.
 ```
 
 ## Public-content policy
