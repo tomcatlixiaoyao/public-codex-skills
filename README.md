@@ -3,7 +3,7 @@
 | Task · 任务 | Skill | What you get · 输出 |
 | --- | --- | --- |
 | Compare open-source options · 开源选型 | [open-source-solution-research](skills/open-source-solution-research/SKILL.md) | Evidence, license checks and a recommendation · 证据、许可与选型建议 |
-| Turn JSON or CSV into a weekly report · 指标周报 | [weekly-metrics-report](skills/weekly-metrics-report/SKILL.md) | Markdown with changes and missing data flagged · 标明增减及缺失数据的周报 |
+| Turn JSON or CSV into a weekly report · 指标周报 | [weekly-metrics-report](skills/weekly-metrics-report/README.md) | Markdown with changes and missing data flagged · 标明增减及缺失数据的周报 |
 
 ## Project install · 仅在当前项目安装
 
