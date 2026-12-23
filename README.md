@@ -5,6 +5,20 @@
 | Compare open-source options · 开源选型 | [open-source-solution-research](skills/open-source-solution-research/SKILL.md) | Evidence, license checks and a recommendation · 证据、许可与选型建议 |
 | Turn JSON or CSV into a weekly report · 指标周报 | [weekly-metrics-report](skills/weekly-metrics-report/SKILL.md) | Markdown with changes and missing data flagged · 标明增减及缺失数据的周报 |
 
+## Project install · 仅在当前项目安装
+
+Review the skill above first. In a fresh project with Node.js, Git and Python 3.10+, run the first command to list both skills. The second copies only the report skill to `.agents/skills/` and writes `skills-lock.json`. The third runs the bundled example.
+
+先阅读技能内容，在空项目里按需执行。第一行只列出技能，第二行安装周报技能并写入锁文件，第三行运行模拟数据。已有同名技能时先备份。只想试跑可直接看下一节。
+
+```sh
+npx skills@1.12.2 add tomcatlixiaoyao/public-codex-skills --list
+npx skills@1.12.2 add tomcatlixiaoyao/public-codex-skills --skill weekly-metrics-report --agent codex --copy
+python .agents/skills/weekly-metrics-report/scripts/generate_report.py .agents/skills/weekly-metrics-report/tests/fixtures/sample.json
+```
+
+For the research skill, replace `weekly-metrics-report` in the second command with `open-source-solution-research`. The [Skills CLI](https://github.com/vercel-labs/skills) version is pinned. Skill content comes from the repository's default branch.
+
 ## Try the report offline · 先用样例试跑
 
 Use Git and Python 3.10+. After cloning, the example runs locally without Codex, an API key or extra packages. It prints a report and sends no email.
@@ -22,7 +36,7 @@ python skills/weekly-metrics-report/scripts/generate_report.py skills/weekly-met
 | Image processing | 1,512,200 | +10,600 | 99.9% |
 | Documents | 1,500 | unavailable · 缺少上期值 | 98.47% |
 
-Look for `Documents: comparison unavailable`. A missing baseline stays unknown. [Input schema and CSV example](skills/weekly-metrics-report/references/input-schema.md) · [Install one skill](#install)
+Look for `Documents: comparison unavailable`. A missing baseline stays unknown. [Input schema and CSV example](skills/weekly-metrics-report/references/input-schema.md) · [Personal install](#install)
 
 ## Skills
 
@@ -60,7 +74,7 @@ skills/
 ```
 
 <a id="install"></a>
-## Install one skill · 安装单个技能
+## Personal install from source · 从源码安装到个人目录
 
 Review the linked skill first. From the repository root, copy one folder to the [personal Codex skills directory](https://developers.openai.com/codex/skills/) at `$HOME/.agents/skills`. The command stops if the destination already exists.
 
